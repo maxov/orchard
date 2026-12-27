@@ -1,0 +1,9 @@
+node_modules/
+.pnpm-store/
+dist/
+result*
+.env*
+*.sqlite*
+test-results/
+playwright-report/
+.DS_Store
