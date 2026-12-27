@@ -13,6 +13,7 @@ async function screenshot(page: Page, info: TestInfo, name: string) {
   )
   await page.screenshot({
     path: 'test-results/' + info.project.name + '-' + name + '.png',
+    animations: 'disabled',
     fullPage: true,
   })
 }
@@ -155,6 +156,15 @@ test('compare services, filter, switch themes and jump by keyboard', async ({ pa
     await expect(page.getByRole('dialog')).toHaveCount(0)
   }
   await screenshot(page, info, 'applications')
+  if (info.project.name === 'desktop') {
+    const size = page.viewportSize()!
+    await page.setViewportSize({ width: 820, height: size.height })
+    const atlas = page.locator('article[data-key="atlas"]')
+    await expect(atlas.locator('.current code')).toBeVisible()
+    await expect(atlas.getByRole('link', { name: /Failed/ })).toBeVisible()
+    await screenshot(page, info, 'tablet')
+    await page.setViewportSize(size)
+  }
   await page.getByLabel('Activity range').selectOption('14')
   await expect(page.locator('.column')).toHaveCount(14)
   await page.locator('.column').first().focus()
@@ -170,6 +180,8 @@ test('compare services, filter, switch themes and jump by keyboard', async ({ pa
   await page.keyboard.press('Escape')
   await page.getByRole('button', { name: 'Clear filters' }).click()
   await page.getByRole('button', { name: 'Use dark mode' }).click()
+  await page.getByLabel('Activity range').selectOption('30')
+  await screenshot(page, info, 'applications-dark')
   await page.getByRole('button', { name: 'Grid view' }).click()
   await page.reload()
   await expect(page.locator('.cards .app')).toHaveCount(6)
@@ -370,8 +382,8 @@ test.describe('Loopback HTTPS', () => {
       await expect(button).toBeVisible()
       await page.emulateMedia({ colorScheme: 'dark' })
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-      await expect(page.locator('.auth .brand')).toHaveCSS('color', 'rgb(240, 241, 243)')
-      await expect(button).toHaveCSS('background-color', 'rgb(240, 241, 243)')
+      await expect(page.locator('.auth .brand')).toHaveCSS('color', 'rgb(238, 241, 238)')
+      await expect(button).toHaveCSS('background-color', 'rgb(173, 212, 185)')
       await screenshot(page, info, 'github-dark')
     } finally {
       server.close()

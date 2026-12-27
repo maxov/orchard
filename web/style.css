@@ -3,24 +3,26 @@
 }
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --rail: #f8f9fa;
-  --soft: #f8f9fa;
-  --hover: #f4f5f7;
-  --selected: #e9ebee;
-  --border: #e4e6e9;
-  --stroke: #dcdfe3;
-  --text: #191b20;
-  --body: #373b43;
-  --muted: #696f79;
-  --dim: #848994;
-  --green: #168256;
-  --red: #ce4044;
-  --blue: #3569da;
-  --amber: #985c19;
-  --positive: #479f79;
-  --negative: #e37b73;
-  --focus: #467bea;
+  accent-color: var(--accent);
+  --bg: #ffffff;
+  --rail: #f7f8f6;
+  --soft: #f6f8f6;
+  --hover: #f0f3f0;
+  --selected: #e4ede6;
+  --border: #e7eae6;
+  --stroke: #dce1dc;
+  --text: #202622;
+  --body: #39413c;
+  --muted: #656e68;
+  --dim: #77827a;
+  --accent: #365f48;
+  --green: #437457;
+  --red: #b8413d;
+  --blue: #4166a2;
+  --amber: #8a5a20;
+  --positive: #a0b9a8;
+  --negative: #ce7770;
+  --focus: #47795c;
   --sidebar: 224px;
   --pad: clamp(24px, 3.1vw, 56px);
   font:
@@ -34,24 +36,25 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #151619;
-  --rail: #101114;
-  --soft: #1b1c20;
-  --hover: #212227;
-  --selected: #292b31;
-  --border: #2d2f34;
-  --stroke: #383b42;
-  --text: #f0f1f3;
-  --body: #d4d6dc;
-  --muted: #a0a5af;
-  --dim: #8e939f;
-  --green: #61c79c;
-  --red: #ff8684;
-  --blue: #85abff;
-  --amber: #e8b576;
-  --positive: #438c6f;
-  --negative: #d77974;
-  --focus: #8ab1ff;
+  --bg: #171918;
+  --rail: #1c1f1d;
+  --soft: #202321;
+  --hover: #262b28;
+  --selected: #2b3b32;
+  --border: #303531;
+  --stroke: #404741;
+  --text: #eef1ee;
+  --body: #d4dbd6;
+  --muted: #a5afa8;
+  --dim: #939f97;
+  --accent: #add4b9;
+  --green: #97c4a6;
+  --red: #ff938d;
+  --blue: #93baff;
+  --amber: #e5b87e;
+  --positive: #53765f;
+  --negative: #db867d;
+  --focus: #8dbd9e;
 }
 body,
 h1,
@@ -77,12 +80,12 @@ b,
   font-weight: 600;
 }
 h1 {
-  font-size: 24px;
+  font-size: 22px;
   line-height: 1.25;
   letter-spacing: -0.033em;
 }
 h2 {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.35;
   letter-spacing: -0.026em;
 }
@@ -178,7 +181,6 @@ label.search,
   min-height: 32px;
   font-size: 13px;
   font-weight: 500;
-  box-shadow: 0 1px 2px #00000006;
 }
 .btn:hover,
 .select:hover,
@@ -190,7 +192,7 @@ select:hover {
 .primary:hover,
 .primary:active:not(:disabled) {
   color: var(--bg);
-  background: var(--text);
+  background: var(--accent);
   border-color: transparent;
 }
 .primary:hover {
@@ -226,12 +228,11 @@ kbd {
   vertical-align: middle;
 }
 .mark {
-  display: inline-grid;
-  place-items: center;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 25%;
-  box-shadow: inset 0 0 0 1px #0000000a;
+  color: var(--dim);
+}
+.title .mark,
+.nav.active .mark {
+  color: var(--accent);
 }
 code,
 kbd,
@@ -319,13 +320,17 @@ a.external .icon {
   height: 7px;
   display: inline-block;
   border-radius: 50%;
-  background: #23ac75;
+  background: var(--green);
 }
 .dot.off {
   background: var(--red);
 }
 .success {
   color: var(--green);
+}
+.outcome.success {
+  color: var(--body);
+  font-weight: 400;
 }
 .failed {
   color: var(--red);
@@ -379,7 +384,7 @@ label.search {
   align-items: center;
 }
 .brand-row {
-  height: 66px;
+  height: 56px;
   justify-content: space-between;
   padding: 0 2px 0 9px;
   flex: none;
@@ -389,13 +394,13 @@ label.search {
   font-size: 18px;
   letter-spacing: -0.033em;
   color: var(--text);
-  font-weight: 650;
+  font-weight: 600;
 }
 .brand > span {
-  background: currentColor;
+  background: var(--green);
   mask: url('/orchard.svg') center/contain no-repeat;
-  width: 25px;
-  height: 25px;
+  width: 22px;
+  height: 22px;
 }
 .brand-row .square:hover,
 .nav:hover {
@@ -410,7 +415,7 @@ label.search {
   border-radius: 7px;
   font-size: 13px;
   gap: 8px;
-  margin: 6px 2px 21px;
+  margin: 12px 0 16px;
 }
 .jump kbd {
   margin-left: auto;
@@ -432,16 +437,14 @@ label.search {
 }
 .nav.active,
 .nav.active .icon {
-  color: var(--text);
+  color: var(--accent);
   font-weight: 500;
 }
 .nav.active {
   background: var(--selected);
 }
 .quick {
-  border-top: 1px solid var(--border);
-  margin: 18px 0 0;
-  padding-top: 20px;
+  margin: 28px 0 0;
   overflow: auto;
   flex: 1;
 }
@@ -524,40 +527,28 @@ main {
   font-size: 15px;
   letter-spacing: 0;
   font-weight: 500;
-  vertical-align: 3px;
+  vertical-align: 2px;
 }
 .title > .line {
   gap: 12px;
 }
 .switch {
-  background: var(--soft);
-  border: 1px solid var(--border);
-  padding: 2px;
-  border-radius: 8px;
-  height: 32px;
+  gap: 2px;
 }
 .switch button {
   color: var(--muted);
   width: 32px;
-  height: 26px;
-  border-radius: 5px;
+  height: 32px;
 }
 .switch button[aria-pressed='true'] {
-  background: var(--bg);
-  color: var(--text);
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 1px 3px #0001;
+  background: var(--selected);
+  color: var(--accent);
 }
 .reset {
   margin: -10px 0 12px;
 }
-.table,
 .cards .item,
-.output,
-.stages,
-.releases,
-.latest-box {
+.output {
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -566,7 +557,7 @@ main {
   display: grid;
   align-items: center;
   gap: 12px;
-  padding: 0 16px;
+  padding: 0 10px;
   font-size: 13.5px;
   min-width: 0;
 }
@@ -582,9 +573,7 @@ main {
   font-weight: 500;
   font-size: 12px;
   color: var(--muted);
-  background: var(--soft);
-  height: 38px;
-  border-radius: 9px 9px 0 0;
+  height: 34px;
 }
 .item {
   min-height: 72px;
@@ -596,7 +585,7 @@ main {
   border-top: 1px solid var(--border);
 }
 .table .item:last-child {
-  border-radius: 0 0 9px 9px;
+  border-bottom: 1px solid var(--border);
 }
 .table .item:hover {
   background: var(--soft);
@@ -605,17 +594,22 @@ main {
   background: var(--selected);
 }
 .identity {
-  gap: 11px;
+  gap: 12px;
 }
 .identity > div {
   min-width: 0;
 }
+.identity a.external {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .name {
-  font-size: 14.5px;
+  font-size: 14px;
   letter-spacing: -0.016em;
 }
 .paused {
-  background: var(--selected);
+  background: var(--hover);
   color: var(--muted);
   width: 16px;
   height: 16px;
@@ -636,6 +630,11 @@ main {
 }
 .latest .line {
   gap: 7px;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.latest .outcome {
+  white-space: normal;
 }
 .outcome {
   font-weight: 500;
@@ -763,7 +762,7 @@ time {
 .chart {
   display: flex;
   position: relative;
-  height: clamp(114px, 15vh, 180px);
+  height: clamp(96px, 12vh, 145px);
   margin: 26px 0 42px 30px;
   isolation: isolate;
   font-size: 11.5px;
@@ -801,7 +800,7 @@ time {
 .bar {
   display: flex;
   flex-direction: column-reverse;
-  width: 61%;
+  width: 55%;
   max-width: 36px;
   border-radius: 4px 4px 0 0;
   overflow: hidden;
@@ -891,8 +890,8 @@ input::placeholder {
 }
 .tabs .chosen,
 .tabs a:hover {
-  border-color: var(--text);
-  color: var(--text);
+  border-color: var(--green);
+  color: var(--accent);
 }
 .latest-box,
 .releases,
@@ -900,9 +899,14 @@ input::placeholder {
 .stages {
   margin: 14px 0 26px;
 }
+.latest-box,
+.releases,
+.stages {
+  border-block: 1px solid var(--border);
+}
 .latest-box {
   justify-content: space-between;
-  padding: 16px;
+  padding: 16px 4px;
 }
 .latest-box .latest {
   flex: 1;
@@ -913,7 +917,7 @@ input::placeholder {
   grid-template-columns: 150px 110px 1fr auto;
   gap: 10px;
   align-items: center;
-  padding: 14px 16px;
+  padding: 14px 4px;
   font-size: 13.5px;
 }
 .releases > div + div,
@@ -941,7 +945,7 @@ input::placeholder {
 }
 .stages > div {
   grid-template-columns: auto 1fr auto;
-  padding: 11px 14px;
+  padding: 11px 4px;
 }
 .stages span.failed {
   grid-column: 2/-1;
@@ -1244,9 +1248,9 @@ hr {
     gap: 5px;
   }
 }
-@media (min-width: 801px) and (max-width: 995px), (max-width: 800px) {
+@media (max-width: 995px) {
   .table .app {
-    grid-template-columns: 1.1fr 0.65fr 0.75fr 1.2fr 28px;
+    grid-template-columns: 1.1fr 0.65fr minmax(96px, 0.75fr) minmax(155px, 1.2fr) 28px;
   }
   .table .cpu,
   .table .memory {
@@ -1259,17 +1263,12 @@ hr {
     display: none;
   }
 }
+@media (min-width: 801px) and (max-width: 940px) {
+  .table .identity .mark {
+    display: none;
+  }
+}
 @media (max-width: 940px) {
-  .table .app {
-    grid-template-columns: minmax(130px, 1fr) 0.65fr minmax(155px, 1.25fr) 26px;
-  }
-  .table .app > :nth-child(3) {
-    display: none;
-  }
-  .table .cpu,
-  .table .memory {
-    display: none;
-  }
   .attempt {
     grid-template-columns: 1fr 1fr 1.7fr 0.75fr;
   }
@@ -1298,14 +1297,6 @@ hr {
   }
   .chart {
     font-size: 10px;
-  }
-  @media (min-width: 675px) {
-    .table .app {
-      grid-template-columns: 1.1fr 0.65fr 0.75fr 1.2fr 28px;
-    }
-    .table .app > :nth-child(3) {
-      display: block;
-    }
   }
 }
 @media (max-width: 640px) {
@@ -1357,19 +1348,16 @@ hr {
   .table .headings {
     display: none;
   }
-  .table .headings + .item {
-    border-top: none;
-    border-radius: 9px 9px 0 0;
-  }
   .table .app {
     grid-template-columns: 1fr auto 28px;
     gap: 10px;
-    padding: 14px;
+    padding: 14px 2px;
   }
   .table .app .current {
     display: flex;
     align-items: center;
     gap: 4px;
+    padding-left: 31px;
     grid-row: 2;
     grid-column: 1;
   }
@@ -1381,12 +1369,14 @@ hr {
     grid-column: 1/-1;
     grid-row: 2;
     justify-self: end;
+    max-width: calc(100% - 120px);
   }
   .table .latest time {
     font-size: 11.5px;
   }
   .table .latest .line {
     gap: 4px;
+    justify-content: flex-end;
   }
   .table .app .square {
     grid-area: 1/3;
@@ -1403,11 +1393,6 @@ hr {
   }
   .table .identity {
     gap: 10px;
-  }
-  .identity a.external {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .table .identity .sub {
     font-size: 12px;
@@ -1447,7 +1432,7 @@ hr {
   .attempt.item {
     grid-template-columns: 1fr auto;
     gap: 6px 10px;
-    padding: 12px;
+    padding: 12px 2px;
   }
   .attempt .outcome,
   .attempt time {
@@ -1508,17 +1493,16 @@ hr {
 }
 @media (max-width: 365px) {
   .table .app {
-    padding: 10px;
+    padding: 12px 0;
     gap: 6px;
+  }
+  .table .app .current {
+    padding-left: 0;
   }
   .activity .calendar,
   .table .app a.external .icon,
   .title .filter {
     display: none;
-  }
-  .identity .mark {
-    width: 26px;
-    height: 26px;
   }
   .chart .column:nth-child(even):not(:nth-child(6), :last-child) .date {
     display: none;

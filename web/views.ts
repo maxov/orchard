@@ -250,7 +250,7 @@ function appRow(a: Application) {
     .join(' · ')
   return html`<article data-key="${a.name}" class="app item" data-link="${path(a)}">
     <div class="identity">
-      ${mark(a.name, 34)}
+      ${mark(a.name, 21)}
       <div>
         <div class="line">
           <a class="name clip" href="${path(a)}">${a.name}</a>
@@ -352,7 +352,7 @@ function history(apps: Application[]) {
               ${rows.slice(0, f.limit).map(
                 ({ a, d }) =>
                   html`<a class="attempt item" data-key="${d.id}" href="${path(a, d)}">
-                    <span class="line">${mark(a.name, 24)}<b class="clip">${a.name}</b></span
+                    <span class="line">${mark(a.name, 18)}<b class="clip">${a.name}</b></span
                     >${outcome(d)}
                     <div>
                       <div class="clip">${d.message || '—'}</div>
@@ -438,7 +438,7 @@ function detail(a: Application) {
     .join('  /  ')
   return html`<div class="row title">
       <div class="line">
-        ${mark(a.name, 34)}
+        ${mark(a.name, 26)}
         <h1 class="clip">${a.name}</h1>
         ${health(a)}
       </div>

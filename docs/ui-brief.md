@@ -4,7 +4,7 @@ The dashboard gives an operator the same application controls as the SSH CLI. It
 
 ## Reading the dashboard
 
-- **Applications** shows the sampled systemd state, current verified release and latest attempt side by side. A running unit may have a failed latest deployment. The service indicator reflects systemd activity. HTTP probes run during verification. For blue-green apps, the service panel identifies the serving slot.
+- **Applications** shows the sampled systemd state, current verified release and latest attempt together. A running unit may have a failed latest deployment. On narrow screens the list keeps the verified revision and latest outcome visible. Open the app to see CPU and memory usage. The service indicator reflects systemd activity. HTTP probes run during verification. For blue-green apps, the service panel identifies the serving slot.
 - **Overview** separates the current and previous verified releases from the last observed upstream commit. Pause, rollback hold, recovery, sync errors and pending GitHub reports have distinct indicators. Pending counts cover [deployment statuses and optional checks](operations.md#github-reporting).
 - **Deployment activity** groups retained attempts by local start date over 7, 14 or 30 days. On the applications page, filters also narrow the chart. Restarts count here even though Orchard keeps them local. The chart flags potentially incomplete totals.
 - **Deployments** searches across apps or within one app. Each attempt has a trigger, SHA, timeline, outcome and build output. A deployment link appears after GitHub assigns a deployment ID. Follow a link from a GitHub status or check back to `/#/apps/NAME/ATTEMPT_ID`. Sign-in preserves the route. A link can outlive the 50 attempts retained per app.

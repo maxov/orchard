@@ -60,23 +60,30 @@ export const brand = html`<a href="#/" class="brand"><span></span>Orchard</a>`
 
 // Stable geometric marks keep the same application recognizable in every view.
 const marks = [
-  ['#df8934', 'M2 7 12 2l10 5-10 5Zm0 2 9 5v8l-9-5Zm20 0v8l-9 5v-8Z'],
-  ['#188eaa', 'M2 8h12l-3-4h5l6 6H2Zm20 8H10l3 4H8l-6-6h20Z'],
-  ['#64748b', 'M2 4h20v5H2Zm2 7h16v10H4Zm5 2v2h6v-2Z'],
-  ['#8063db', 'M1 20 11 3h3L4 20Zm6 0 9-15 7 15h-5l-3-6-4 6Z'],
-  ['#aa5c90', 'M3 12a9 9 0 1 1 18 0H3v9h18v-7H3Z'],
-  ['#309667', 'M11 20C3 20 2 15 2 9c7 0 9 4 9 11Zm2 0c0-7-1-15 9-17 0 10-1 15-9 17Z'],
-  ['#4375a9', 'M12 2 22 8v8l-10 6-10-6V8Zm0 5-6 3v4l6 3 6-3v-4Z'],
-  ['#b87532', 'M3 3h8v8H3Zm10 0h8v8h-8ZM3 13h8v8H3Zm10 0h8v8h-8Z'],
-  ['#60697c', 'M2 4h20v5H2Zm2 7h16v10H4Zm5 2v2h6v-2Z'],
-  ['#4976ed', 'M1 17 6 7h4L5 17Zm6 3 8-16h4l-8 16Zm8-3 5-10h4l-5 10Z'],
+  'M2 7 12 2l10 5-10 5Zm0 2 9 5v8l-9-5Zm20 0v8l-9 5v-8Z',
+  'M2 8h12l-3-4h5l6 6H2Zm20 8H10l3 4H8l-6-6h20Z',
+  'M12 2 22 12 12 22 2 12Zm0 6-4 4 4 4 4-4Z',
+  'M1 20 11 3h3L4 20Zm6 0 9-15 7 15h-5l-3-6-4 6Z',
+  'M3 12a9 9 0 1 1 18 0H3v9h18v-7H3Z',
+  'M11 20C3 20 2 15 2 9c7 0 9 4 9 11Zm2 0c0-7-1-15 9-17 0 10-1 15-9 17Z',
+  'M12 2 22 8v8l-10 6-10-6V8Zm0 5-6 3v4l6 3 6-3v-4Z',
+  'M3 3h8v8H3Zm10 0h8v8h-8ZM3 13h8v8H3Zm10 0h8v8h-8Z',
+  'M2 4h20v5H2Zm2 7h16v10H4Zm5 2v2h6v-2Z',
+  'M1 17 6 7h4L5 17Zm6 3 8-16h4l-8 16Zm8-3 5-10h4l-5 10Z',
 ]
 export function mark(name: string, size = 32) {
   let hash = 0
   for (const c of name) hash = (hash * 31 + c.charCodeAt(0)) >>> 0
-  const [color, path] = marks[hash % marks.length]
-  return html`<span aria-hidden="true" class="mark" style="--size:${size}px;background:${color}"
-    ><svg viewBox="0 0 24 24" width="72%" height="72%" fill="white" fill-rule="evenodd">
-      <path d="${path}" /></svg
-  ></span>`
+  const path = marks[hash % marks.length]
+  return html`<svg
+    aria-hidden="true"
+    class="mark"
+    viewBox="0 0 24 24"
+    width="${size}"
+    height="${size}"
+    fill="currentColor"
+    fill-rule="evenodd"
+  >
+    <path d="${path}" />
+  </svg>`
 }
